@@ -1,0 +1,135 @@
+**Jimmy config json format**
+
+***
+
+this is a minimal json config:
+
+```json
+{
+  "InputBlocking": "Nothing",
+  "MediaOverlay": "True",
+  "LockerService": "True",
+  "Locker": "True",
+  "LockerActivateKey": "RCONTROL",
+  "LockerExitKey": "Q",
+
+  "Combinations": []
+}
+```
+
+
+
+**It contains:**
+<br/>
+**InputBlocking** have to be @Nothing | Keyboard | Mouse@
+.  --> then jimmy will block injected input (emulated by program) on selected devices
+<br/>
+**MediaOverlay** have to be @True | False@
+.  --> if you want to **disable** windows media overlay ("this":https://prnt.sc/135tb7i) then this value have to be @True@
+<br/>
+**LockerService** have to be @True | False@
+.  --> whether Locker feature is enabled or not
+<br/>
+**Locker** have to be @True | False@
+.  --> whether Locker will be activated at jimmy startup
+<br/>
+**Locker** have to be @True | False@
+.  --> whether Locker will be activated at jimmy startup
+<br/>
+**LockerActivateKey** have to be a key constant from "msdn":https://docs.microsoft.com/en-us/windows/win32/inputdev/virtual-key-codes
+<br/>
+**LockerExitKey** have to be a key constant from "msdn":https://docs.microsoft.com/en-us/windows/win32/inputdev/virtual-key-codes
+<br/><br/>
+
+**About keys constants in jimmy**:
+you need to get key constant from "msdn":https://docs.microsoft.com/en-us/windows/win32/inputdev/virtual-key-codes and remove VK_
+so VK_ESCAPE will be ESCAPE standard letters like A B C can be used "as is"
+<br/><br/>
+**How To fill combination array:**
+This is the most important part of config because here you define your key combinations
+```json
+{
+   "Name":"abrakadabra",
+   "Keys":["LMENU","LCONTROL","LSHIFT","T"],
+   "BlockInputMode":"HKPP_BLOCK_INPUT",
+   "AllowInjected":"HKPP_ALLOW_INJECTED",
+   "Actions":[
+      {
+         "Action":"KillOnly",
+         "Status":"True",
+         "Subject":"UnderMouseWindow",
+         "Type":"Concept"
+      },
+      {
+         "Action":"KillAll",
+         "Status":"True",
+         "Subject":"notepad.exe",
+         "Type":"ExeName"
+      }
+   ]
+}
+```
+**It contains:**
+<br/>
+**Name** have to be @name in english@
+<br/>
+**Keys** list of key constants
+<br/>
+**BlockInputMode** can be @HKPP_BLOCK_INPUT | HKPP_ALLOW_INPUT@
+.  --> if @HKPP_BLOCK_INPUT@ jimmy will block further distribution of the press event so no one except jimmy will know about it
+<br/>
+**AllowInjected** can be @HKPP_DENY_INJECTED| HKPP_ALLOW_INJECTED@
+.  --> will jimmy accept emulated input (can any program press the combination for the user) All remote control programs like VNS or TeamViewe o course will be recognized as emulated input!
+<br/>
+**Actions** have to be @array of action descriptors@
+.  --> if @HKPP_BLOCK_INPUT@ jimmy will block further distribution of the press event so no one except jimmy will know about it
+<br/><br/>
+**About action descriptors**
+```json
+{
+     "Action":"KillAll",
+     "Status":"True",
+     "Subject":"notepad.exe",
+     "Type":"ExeName"
+}
+```
+**It contains:**
+<br/>
+**Status** have to be @True | False@
+enable/disable
+<br/>
+**Action** have to be 
+everting: @KillAll | KillOnly | PauseAll | PauseOnly | ResumeAll | ResumeOnly@
+window:   @Minimize | Topmost | NoTopmost@
+other:    @ToggleInputBlocking | ActivateLocker | DeActivateLocker@
+
+@KillAll | KillOnly | PauseAll | PauseOnly | ResumeAll | ResumeOnly@
+**subject** can be 
+->path to exe file (C:\\users\\valera\\program.exe) then **Type** will be @Path@ 
+->name of exe (program.exe) then **Type** will be @ExeName@
+->@CurrentWindow@ then action will be performed on a process of currently active window **Type** will be @Concept@
+->@UnderMouseWindow@ then action will be performed on a process of window which currently covered by mouse pointer **Type** will be @Concept@
+
+@KillAll@ - kill every instance of selected app
+@KillOnly@ - kill only selected instance of selected app (works only with @CurrentWindow | UnderMouseWindow@ if you will try to @KillOnly@ an path or exe name then @KillAll@ will be performed!!!)
+@PauseAll @ - pause every instance of selected app
+@PauseOnly@ - pause only selected instance of selected app (works only with @CurrentWindow | UnderMouseWindow@ if you will try to @PauseOnly@ an path or exe name then @PauseAll@ will be performed!!!)
+
+@ResumeAll@ - rseume every instance of selected app
+@ResumeOnly@ - resume only selected instance of selected app also DO NOT use @CurrentWindow@ for resume operation because it will not work You can't activate windows of paused program so jimmy cant detect which app you want to resume (works only with @UnderMouseWindow@ if you will try to @PauseOnly@ an path or exe name then @PauseAll@ will be performed!!!)
+
+@Minimize | Topmost | NoTopmost@
+**subject** can be
+->@CurrentWindow@ then action will be performed on a process of currently active window **Type** will be @Concept@
+->@UnderMouseWindow@ then action will be performed on a process of window which currently covered by mouse pointer **Type** will be @Concept@
+@Minimize@ minimize window (working on every window s you can minimize full screen games and stupid loading screens :) ) 
+@Topmost@ make window to be topmost
+@NoTopmost@ make window to be no topmost
+
+@ToggleInputBlocking@
+**subject** can be @Mouse Keyboard@ **type** will be ignored
+will toggle blocking mode for them
+
+@ActivateLocker | DeActivateLocker@
+activate or deactivate locker
+**subject** and **type** will be ignored
