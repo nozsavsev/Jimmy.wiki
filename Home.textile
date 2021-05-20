@@ -112,7 +112,7 @@ other:    @ToggleInputBlocking | ActivateLocker | DeActivateLocker@
 
 @KillAll@ - kill every instance of selected app
 @KillOnly@ - kill only selected instance of selected app (works only with @CurrentWindow | UnderMouseWindow@ if you will try to @KillOnly@ an path or exe name then @KillAll@ will be performed!!!)
-@PauseAll @ - pause every instance of selected app
+@PauseAll@ - pause every instance of selected app
 @PauseOnly@ - pause only selected instance of selected app (works only with @CurrentWindow | UnderMouseWindow@ if you will try to @PauseOnly@ an path or exe name then @PauseAll@ will be performed!!!)
 
 @ResumeAll@ - rseume every instance of selected app
